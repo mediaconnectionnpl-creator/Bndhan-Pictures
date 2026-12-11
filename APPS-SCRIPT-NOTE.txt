@@ -1,0 +1,11 @@
+LIVE SITE ONLY (Google Apps Script backend). Two small additions are needed for the new features.
+
+1) Download links on the Track page
+The site now saves a "links" list on each booking. In the "track" action, return it with the other fields:
+   rec.links = booking.links || [];
+
+2) Sending the quotation email
+Open APPS-SCRIPT-QUOTE.gs, paste it into your Apps Script, add the one "if (d.a === 'quote')" line it describes, and deploy a new version.
+Until then the "Send to client" button shows a message, and "Open in email app" and "Download / Print PDF" still work.
+
+Send me your Apps Script file and I will add both for you.
