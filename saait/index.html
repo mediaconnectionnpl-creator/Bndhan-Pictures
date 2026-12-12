@@ -201,6 +201,68 @@ body.adm-mode .tkj{color:var(--a-tx)}body.adm-mode .tkj b{color:var(--a-tx)}body
 @media(prefers-reduced-motion:reduce){.cs{transition:none}}
 .sal2>*,.sam>*,.sasc,.sail,.sail li,.sai{min-width:0;max-width:100%}
 .sai summary{min-width:0}
+/* ---- Saait page v2 layout ---- */
+.sapage{padding-top:clamp(96px,10vw,120px)!important;padding-bottom:64px!important;min-height:0!important}
+.sapage>h2{font-size:clamp(2rem,4.5vw,3rem);margin:0 0 6px}
+.sapage>h2::before{content:"B.S. · साइत पात्रो"!important;letter-spacing:.16em!important}
+.sapage>h2::after{display:none!important}
+.sapage>p.mu{max-width:64ch;margin:0 0 22px}
+.sa2{display:flex;flex-direction:column;gap:22px;width:100%}
+.sahero{display:grid;grid-template-columns:minmax(250px,340px) 1fr;gap:16px;align-items:center;border-radius:24px;padding:16px 18px;border:1px solid var(--ln);background:linear-gradient(135deg,rgba(245,127,32,.16),rgba(245,127,32,.03) 55%,transparent),var(--card)}
+.saday{display:flex;align-items:center;gap:14px}
+.saday .bsbig{width:76px;height:76px;font-size:2.3rem;border-radius:20px}
+.saday b{display:block;font-size:1.1rem;line-height:1.25}
+.saday small{display:block;color:var(--mu);font-size:.82rem;margin-top:2px}
+.sl{display:block;font:700 .7rem var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--or);margin-bottom:3px}
+.sanxg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.sanxg .sl{grid-column:1/-1;margin:0}
+.sanc{text-align:left;border:1px solid var(--ln);border-left:4px solid var(--c,var(--or));border-radius:14px;background:var(--fld);padding:10px 12px;display:flex;flex-direction:column;gap:2px;cursor:pointer;color:inherit;font:inherit}
+.sanc:hover{border-color:var(--c,var(--or))}
+.sanc:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.scn{font:600 .78rem var(--ui);color:var(--mu);display:flex;align-items:center;gap:6px}
+.sanc b{font-size:1.1rem}.sanc small{color:var(--mu)}
+.sagrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+.samain{display:flex;flex-direction:column;gap:16px;min-width:0}
+.samain>.deskcal{margin:0}
+.sagrid .sas{display:flex;flex-direction:column;gap:16px;min-width:0;position:static}
+.sagrid .sas>.card{margin:0}
+.deskcal>.sajmp{margin:12px 18px 0;display:flex;gap:8px;flex-wrap:wrap}
+.deskcal>.sajmp select{width:auto;min-width:110px;flex:1}
+.satabs{padding:0;overflow:hidden}
+.sath2{display:flex;border-bottom:1px solid var(--ln)}
+.sath2 button{flex:1;padding:14px 10px;background:none;border:0;border-bottom:3px solid transparent;color:var(--mu);font:600 .95rem var(--ui);cursor:pointer}
+.sath2 button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--or)}
+.sath2 button:focus-visible{outline:2px solid var(--or);outline-offset:-3px}
+.satp{padding:16px}.satp[hidden]{display:none}
+.satp h3{margin:0 0 12px!important;font-size:1.15rem}
+.satp .srow{border-left:4px solid var(--or);background:var(--fld)}
+.sagrid .sacv{padding:18px}
+.sagrid .sacv h3{font-size:1.2rem}
+.sapd{margin-top:8px}
+.sapd .pdg{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+@media(max-width:1000px){.sahero{grid-template-columns:1fr}.sagrid{grid-template-columns:1fr}}
+@media(max-width:560px){.saday .bsbig{width:62px;height:62px;font-size:1.9rem}.sahero{padding:14px}.satp{padding:12px}}
+
+/* ---- v3: calendar first, image left + big grid right, fits first screen ---- */
+.sapage{padding-top:clamp(80px,9vh,96px)!important}
+.sapage>h2,.sapage>p.mu{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+.deskcal{display:grid;grid-template-columns:minmax(300px,42%) minmax(0,1fr);margin:0;border-radius:26px}
+.deskcal>.chero{aspect-ratio:auto;min-height:100%;height:100%}
+.calbody{padding:20px 24px 6px;min-width:0;display:flex;flex-direction:column}
+.calbody>.sach{margin:0 0 10px!important}
+.calbody>.sach b{font-size:1.5rem}
+.calbody>.sajmp{margin:0 0 10px;display:flex;gap:8px;flex-wrap:wrap}
+.calbody>.sajmp select{width:auto;min-width:96px;flex:1;padding-top:7px;padding-bottom:7px}
+.calbody>.sacf{margin:0 0 12px!important}
+.calbody>.sag{margin:0!important;gap:7px;flex:1;align-content:start}
+.calbody .sad{min-height:clamp(46px,7vh,70px)}
+.calbody .sad b{font-size:clamp(1.05rem,2.3vh,1.4rem)}
+.calbody>.cfoot{margin:12px 0 0!important;padding:12px 0 14px}
+.cs figcaption{left:96px}
+.sagrid{margin-top:0}
+@media(max-width:1000px){.deskcal{grid-template-columns:1fr}.deskcal>.chero{height:auto;min-height:230px;aspect-ratio:16/9}.calbody{padding:14px 14px 4px}}
+@media(max-width:560px){.deskcal>.chero{min-height:210px;aspect-ratio:auto;height:210px}.calbody .sad{min-height:46px}}
+.sapage{padding-top:clamp(24px,4vh,40px)!important;max-width:1320px!important}
 .bars{display:flex;gap:10px;align-items:flex-end;height:160px}.bars div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.bars i{display:block;width:100%;background:linear-gradient(180deg,var(--gold),var(--or));border-radius:8px 8px 3px 3px;min-height:3px}
 /* footer */
 footer{background:#050505;color:#9b958a;text-align:center;padding:72px 24px 150px;font-size:.92rem;border-top:1px solid rgba(255,255,255,.1)}footer .lg{margin:0 auto 18px;height:64px}footer a{color:#cfc8bb}
@@ -447,7 +509,7 @@ const rwTile=(g,i,k)=>`<button class="rws" data-lb="${i}" aria-label="${esc(g.t)
 const heroAttrs=()=>{const c=S(),hs=CFG.hs||[];let s=hs.length?'--dk:'+(((CFG.hss&&CFG.hss.dk!=null)?+CFG.hss.dk:45)/100)+';':heroBg();return s+(s&&!/;$/.test(s)?';':'')+'--hz:'+(+c.hz||1)+';--hpz:'+(+c.hpz||1)};
 function heroSlides(){const hs=(CFG.hs||[]).filter(s=>s&&(s.k==='video'?s.vu:s.src));if(!hs.length)return '';const sp=(CFG.hss&&+CFG.hss.dur)||6,kd=u=>ytId(u)?'yt':u?'mp4':'';return `<div class="hsl" id="hsl" aria-hidden="true">${hs.map((s,i)=>{const vid=s.k==='video',dur=+s.dur||(vid?10:sp);if(!vid)return `<div class="hs${i?'':' on'}" data-k="img" data-dur="${dur}"><picture>${s.msrc?`<source media="(max-width:700px)" srcset="${s.msrc}">`:''}<img class="hsi" src="${s.src}" alt="" ${i?'loading="lazy" ':''}decoding="async"></picture></div>`;return `<div class="hs${i?'':' on'}" data-k="${kd(s.vu)}" data-yid="${ytId(s.vu)}" data-v="${esc(s.vu)}" data-mk="${kd(s.mvu)}" data-myid="${ytId(s.mvu||'')}" data-mv="${esc(s.mvu||'')}" data-dur="${dur}"></div>`}).join('')}</div>${hs.length>1?`<div class="hdt" id="hdt">${hs.map((s,i)=>`<button type="button" aria-label="Slide ${i+1}" class="${i?'':'on'}" data-hi="${i}"></button>`).join('')}</div>`:''}`}
 const V={
-saait:()=>`<section class="wrap"><h2>Saait calendar (B.S.)</h2><p class="mu">Auspicious dates (saait) for Bibaha, Bratabandha, Gunyo Cholo and Pasni. Tap a date to see the details and book your photographer. Please confirm saait with your pandit.</p><div id="sa"></div></section>`,
+saait:()=>`<section class="wrap sapage"><h2>Saait calendar (B.S.)</h2><p class="mu">Auspicious dates (saait) for Bibaha, Bratabandha, Gunyo Cholo and Pasni. Tap a date to see the details and book your photographer. Please confirm saait with your pandit.</p><div id="sa"></div></section>`,
 home:()=>`<section class="hero${heroBg()&&!(CFG.hs||[]).length?' hbg':''}${heroBg()&&!(CFG.hs||[]).length&&CFG.hero&&CFG.hero.msrc?' hm':''}" style="${heroAttrs()}">${heroSlides()}<div class="wrap"><div><div class="badge">📸 Wedding &amp; event photography · Birtamode, Nepal</div><h1>${esc(S().head)}</h1><p>${esc(S().sub)}</p><a class="btn" href="/booking/">Book your date</a></div>${heroImg()}</div></section><div class="mq" aria-hidden="true"><div>${'<span>✦</span>Weddings<span>✦</span>Pre-wedding<span>✦</span>Bratabandha<span>✦</span>Pasni<span>✦</span>Cinematic films<span>✦</span>Albums<span>✦</span>Birtamode, Nepal'.repeat(4)}</div></div>
 <section class="stats"><div class="wrap"><div><b>${esc(S().s1)}</b>Weddings covered</div><div><b>${esc(S().s2)}</b>Happy couples</div><div><b>${esc(S().s3)}</b>Experience</div><div><b>${esc(S().s4)}</b>Events captured</div></div></section>
 <section class="wrap"><h2>What we shoot</h2><div class="grid g3">${LI('services').filter(x=>x.on).map(x=>`<div class="card"><div class="ic">${esc(x.ic||'✨')}</div><h3>${esc(x.t)}</h3><p class="mu">${esc(x.d||'')}</p></div>`).join('')}</div></section>
@@ -509,22 +571,20 @@ const g=t.closest('[data-bgo]');if(g){e.preventDefault();if(g.dataset.pd)window.
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('bsp')){bsdToggle(false);const b=document.getElementById('bsd');b&&b.focus()}});
 setInterval(()=>{bsdUpdate();const p=document.getElementById('bsp');if(p&&!p.matches(':hover'))p.innerHTML=bsdPanel()},60000);
 function saTop(mp,y,m,idx){const t0=iso2bs(today()),td=today(),dow=dowOf(td),K=SAK();if(!t0)return'';
-const nx=K.map(k=>{const u=saUp(1,k[0])[0];if(!u)return'';const n=daysTo(u.ad);return `<button type="button" class="chip sanx" data-sj="${u.k}"><span class="sp" style="background:${k[3]}"></span>${k[1]}: ${u.d} ${BSM[u.m]} · ${n===0?'today':n===1?'tomorrow':n+' days'}</button>`}).join('');
-return `<div class="card satd"><div class="sath"><div class="bsbig">${t0.d}</div><div><b>Today: ${bsLabel(t0,0)} <span class="mu">(${bsLabel(t0,1)})</span></b><small>${SWF[dow]} (${SWFN[dow]}) · ${adPretty(td)}</small></div></div>${nx?`<div class="sanxs"><span class="mu">Next saait</span>${nx}</div>`:''}</div>
-<div class="sajmp"><select id="sjy" aria-label="B.S. year">${Object.keys(BSD).map(Y=>`<option ${+Y===y?'selected':''}>${Y}</option>`).join('')}</select><select id="sjm" aria-label="B.S. month">${BSM.map((n,j)=>`<option value="${j}" ${j===m?'selected':''}>${n} (${BSN[j]})</option>`).join('')}</select><button type="button" class="chip" id="sjg">Go to month</button></div>`}
-function saBottom(mp,st,y,m){const K=SAK(),col=c=>(K.find(x=>x[0]===c)||[])[3],nm=c=>(K.find(x=>x[0]===c)||[])[1],evOf=c=>(K.find(x=>x[0]===c)||[])[2],B=ld('bp_b'),len=BSD[y][m],td=today();let tot=0,bk=0,fr=0;
+const nx=K.map(k=>{const u=saUp(1,k[0])[0];if(!u)return'';const n=daysTo(u.ad);return `<button type="button" class="sanc" data-sj="${u.k}" style="--c:${k[3]}"><span class="scn"><span class="sp" style="background:${k[3]}"></span>${k[1]}</span><b>${u.d} ${BSM[u.m]}</b><small>${n===0?'today':n===1?'tomorrow':'in '+n+' days'} · ${SWD[dowOf(u.ad)]}</small></button>`}).join('');
+return `<section class="sahero" aria-label="Today and next saait"><div class="saday"><div class="bsbig">${t0.d}</div><div><span class="sl">Today</span><b>${bsLabel(t0,0)} <span class="mu">(${bsLabel(t0,1)})</span></b><small>${SWF[dow]} (${SWFN[dow]}) · ${adPretty(td)}</small></div></div>${nx?`<div class="sanxg"><span class="sl">Next saait</span>${nx}</div>`:''}</section>`}
+function saJump(y,m){return `<div class="sajmp"><select id="sjy" aria-label="B.S. year">${Object.keys(BSD).map(Y=>`<option ${+Y===y?'selected':''}>${Y}</option>`).join('')}</select><select id="sjm" aria-label="B.S. month">${BSM.map((n,j)=>`<option value="${j}" ${j===m?'selected':''}>${n} (${BSN[j]})</option>`).join('')}</select><button type="button" class="chip" id="sjg">Go to month</button></div>`}
+function saTabsEnd(mp,st,y,m){const K=SAK(),col=c=>(K.find(x=>x[0]===c)||[])[3],nm=c=>(K.find(x=>x[0]===c)||[])[1],evOf=c=>(K.find(x=>x[0]===c)||[])[2],B=ld('bp_b'),len=BSD[y][m],td=today();let tot=0,bk=0,fr=0;
 for(let i=1;i<=len;i++){const ev=(mp[bsKeyOf(y,m,i)]||[]).filter(x=>st.c==='all'||st.c===x.c);if(!ev.length)continue;tot++;const ad=bs2ad(y,m,i);if(ad<td)continue;tk(B,ad)?bk++:fr++}
 const up=saUp(8,st.c);
-return `<div class="sasm"><span><b>${tot}</b> saait dates in ${BSM[m]}</span><span><b>${fr}</b> still available</span><span><b>${bk}</b> already booked</span></div>
-<h3 style="margin-top:26px">Upcoming saait dates</h3>${up.length?`<div class="sal">${up.map(u=>{const n=daysTo(u.ad);return `<div class="srow"><div class="sd"><b>${u.d}</b> ${BSM[u.m]} ${u.y}<small>${SWD[dowOf(u.ad)]} · ${adPretty(u.ad)} · ${n===0?'today':n===1?'tomorrow':'in '+n+' days'}</small></div><div class="sc">${u.ev.map(x=>`<p><span class="sp" style="background:${col(x.c)}"></span><b>${nm(x.c)}</b>${x.n?' · '+esc(x.n):''}</p>`).join('')}</div><div>${tk(B,u.ad)?'<span class="mu">Booked</span>':`<button type="button" class="btn sm" data-sb="${u.ad}" data-se="${esc(evOf(u.ev[0].c))}">Book this date</button>`}</div></div>`}).join('')}</div>`:'<p class="mu">No upcoming saait dates have been added yet.</p>'}
-${saPandits(st)}${saConv()}`}
+return `<div class="sasm"><span><b>${tot}</b> saait dates in ${BSM[m]}</span><span><b>${fr}</b> still available</span><span><b>${bk}</b> already booked</span></div></div><div class="satp" data-tp="u"${st.tab==='u'?'':' hidden'}><h3>Upcoming saait dates</h3>${up.length?`<div class="sal">${up.map(u=>{const n=daysTo(u.ad);return `<div class="srow"><div class="sd"><b>${u.d}</b> ${BSM[u.m]} ${u.y}<small>${SWD[dowOf(u.ad)]} · ${adPretty(u.ad)} · ${n===0?'today':n===1?'tomorrow':'in '+n+' days'}</small></div><div class="sc">${u.ev.map(x=>`<p><span class="sp" style="background:${col(x.c)}"></span><b>${nm(x.c)}</b>${x.n?' · '+esc(x.n):''}</p>`).join('')}</div><div>${tk(B,u.ad)?'<span class="mu">Booked</span>':`<button type="button" class="btn sm" data-sb="${u.ad}" data-se="${esc(evOf(u.ev[0].c))}">Book this date</button>`}</div></div>`}).join('')}</div>`:'<p class="mu">No upcoming saait dates have been added yet.</p>'}</div>`}
 function saBind(el,st,y,m,mp){const t0=iso2bs(today())||{y:2083,m:0},K=SAK(),nm=c=>(K.find(x=>x[0]===c)||[])[1],q=s=>el.querySelector(s);
 const jb=q('#sjg');if(jb)jb.onclick=()=>{st.m=(+q('#sjy').value*12+ +q('#sjm').value)-(t0.y*12+t0.m);st.sel='';saDraw()};
 el.querySelectorAll('[data-sj]').forEach(b=>b.onclick=()=>{const p=b.dataset.sj.split('-').map(Number);st.m=(p[0]*12+p[1]-1)-(t0.y*12+t0.m);st.sel=b.dataset.sj;saDraw();const d=document.querySelector('.sadt');if(d&&d.scrollIntoView)d.scrollIntoView({block:'nearest',behavior:'smooth'})});
 const info=k=>{const p=k.split('-').map(Number),ad=bs2ad(p[0],p[1]-1,p[2]),ev=mp[k]||[];return{p,ad,ev,txt:p[2]+' '+BSM[p[1]-1]+' '+p[0]+' B.S. ('+SWF[dowOf(ad)]+', '+adPretty(ad)+')'+(ev.length?': '+ev.map(x=>nm(x.c)+' saait'+(x.n?' ('+x.n+')':'')).join(', '):'')}};
 el.querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>{const i=info(b.dataset.sh);window.open('https://wa.me/?text='+encodeURIComponent(i.txt+'\n'+S().name+' · '+SITE_URL+'/saait/'),'_blank','noopener')});
 el.querySelectorAll('[data-ic]').forEach(b=>b.onclick=()=>{const i=info(b.dataset.ic),c=s=>s.replace(/-/g,''),n=new Date(i.ad+'T00:00:00Z');n.setUTCDate(n.getUTCDate()+1);const ev=[ 'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Bandhan Pictures//Saait//EN','BEGIN:VEVENT','UID:saait-'+b.dataset.ic+'@bandhanpictures.com.np','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART;VALUE=DATE:'+c(i.ad),'DTEND;VALUE=DATE:'+c(n.toISOString().slice(0,10)),'SUMMARY:'+(i.ev.length?i.ev.map(x=>nm(x.c)+' saait').join(', '):'Date')+' ('+i.p[2]+' '+BSM[i.p[1]-1]+' '+i.p[0]+' B.S.)','DESCRIPTION:'+i.txt.replace(/[,;]/g,' ')+' - '+SITE_URL+'/saait/','END:VEVENT','END:VCALENDAR'].join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ev],{type:'text/calendar'}));a.download='saait-'+b.dataset.ic+'.ics';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
-saConvBind(el,st);calBind(el);if(window.__scrollPd){window.__scrollPd=0;setTimeout(()=>{const d=document.getElementById('sapd');if(d&&d.scrollIntoView)d.scrollIntoView({behavior:'smooth',block:'start'})},250)}el.querySelectorAll('[data-ap]').forEach(b=>b.onclick=()=>{const d=document.getElementById('sapd');if(d&&d.scrollIntoView)d.scrollIntoView({behavior:'smooth',block:'start'})})}
+saConvBind(el,st);calBind(el);saTabs(el,st);if(window.__scrollPd){window.__scrollPd=0;setTimeout(()=>{const d=document.getElementById('sapd');if(d&&d.scrollIntoView)d.scrollIntoView({behavior:'smooth',block:'start'})},250)}el.querySelectorAll('[data-ap]').forEach(b=>b.onclick=()=>{const d=document.getElementById('sapd');if(d&&d.scrollIntoView)d.scrollIntoView({behavior:'smooth',block:'start'})})}
 
 function pdList(){return NW(LI('pandit').filter(x=>x.on!==false))}
 function pdAvail(x){const a=+x.h1||0,b=+x.h2||0;if(a===b)return null;const hr=parseInt(new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hour12:false,timeZone:'Asia/Kathmandu'}).format(new Date()),10)%24,open=a<b?(hr>=a&&hr<b):(hr>=a||hr<b),f=h=>((h%12)||12)+(h%24<12?' AM':' PM');return{open,txt:f(a)+' to '+f(b)}}
@@ -573,11 +633,14 @@ let hv=false,x0=null;h.addEventListener('mouseenter',()=>hv=true);h.addEventList
 h.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});h.addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>40)calGo(cs.i+(d<0?1:-1))},{passive:true});
 if(h.querySelectorAll('.cs').length>1)window.__calT=setInterval(()=>{if(!document.body.contains(h)){clearInterval(window.__calT);return}if(cs.p||hv||document.hidden)return;calGo(cs.i+1)},5000)}
 function calFoot(){const s=S(),h=SITE_URL.replace(/^https?:\/\//,'');return `<div class="cfoot"><span>📞 ${esc(s.phone)}</span><span>🌐 ${esc(h)}</span><span>✉ ${esc(s.email)}</span><b>${esc(s.name||'Bandhan Pictures')}</b></div>`}
-function saSide(st){const L=pdList(),ne=LN==='ne',n=L.slice(0,5);
+function saJy(st){const L=pdList(),ne=LN==='ne',n=L.slice(0,5);
 const head=`<div class="sash"><h3>${ne?'ज्योतिषसँग परामर्श':'Talk to a Jyotish'}</h3>${L.length?`<button type="button" class="sall" data-ap="1">${ne?'सबै':'All'} →</button>`:''}</div>`;
-if(!L.length)return `<aside class="sas" aria-label="Jyotish and Pandit"><div class="card sasc">${head}<p class="mu" style="margin:6px 0 12px">Ask about saait, muhurat or kundali matching.</p><div class="pdb"><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/${esc(S().wa)}?text=${encodeURIComponent(pdMsg({n:'team'},st))}">💬 WhatsApp us</a><a class="chip" href="tel:${esc(String(S().phone).replace(/[^\d+]/g,''))}">📞 Call us</a></div></div></aside>`;
-return `<aside class="sas" aria-label="Jyotish and Pandit"><div class="card sasc">${head}<ul class="sail">${n.map(x=>{const av=pdAvail(x),num=String(x.w||x.p||'').trim(),ph=String(x.p||x.w||'').trim(),vc=safeU(x.vc),r=pdRt(x);
-return `<li><details class="sai"><summary><span class="sav">${x.src?`<img src="${esc(x.src)}" alt="" loading="lazy">`:esc(((x.n||'?').trim()[0]||'?').toUpperCase())}${av?`<i class="sdt${av.open?' on':''}" title="${av.open?'Available now':'Offline now'}"></i>`:''}</span><span class="sait"><b>${esc(x.n||'')}</b><small>${esc(x.s||x.r||'')}</small></span>${r?`<span class="srt"><span aria-hidden="true">★</span> ${r}<span class="vh"> out of 5</span></span>`:''}</summary><div class="saia">${av?`<p class="mu">${av.open?'Available now':'Offline now'} · ${esc(av.txt)}</p>`:''}${x.f?`<p class="mu">💰 ${esc(x.f)}</p>`:''}<div class="pdb">${ph?`<a class="btn sm" href="tel:${esc(ph.replace(/[^\d+]/g,''))}">📞 Call</a>`:''}${num?`<a class="btn sm gh" target="_blank" rel="noopener" href="${esc(wa(num)+'?text='+encodeURIComponent(pdMsg(x,st)))}">💬 Chat</a>`:''}${vc?`<a class="chip" target="_blank" rel="noopener noreferrer" href="${esc(vc)}">🎥 Video</a>`:''}</div></div></details></li>`}).join('')}</ul></div></aside>`}
+if(!L.length)return `<div class="card sasc">${head}<p class="mu" style="margin:6px 0 12px">Ask about saait, muhurat or kundali matching.</p><div class="pdb"><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/${esc(S().wa)}?text=${encodeURIComponent(pdMsg({n:'team'},st))}">💬 WhatsApp us</a><a class="chip" href="tel:${esc(String(S().phone).replace(/[^\d+]/g,''))}">📞 Call us</a></div></div>`;
+return `<div class="card sasc">${head}<ul class="sail">${n.map(x=>{const av=pdAvail(x),num=String(x.w||x.p||'').trim(),ph=String(x.p||x.w||'').trim(),vc=safeU(x.vc),r=pdRt(x);
+return `<li><details class="sai"><summary><span class="sav">${x.src?`<img src="${esc(x.src)}" alt="" loading="lazy">`:esc(((x.n||'?').trim()[0]||'?').toUpperCase())}${av?`<i class="sdt${av.open?' on':''}" title="${av.open?'Available now':'Offline now'}"></i>`:''}</span><span class="sait"><b>${esc(x.n||'')}</b><small>${esc(x.s||x.r||'')}</small></span>${r?`<span class="srt"><span aria-hidden="true">★</span> ${r}<span class="vh"> out of 5</span></span>`:''}</summary><div class="saia">${av?`<p class="mu">${av.open?'Available now':'Offline now'} · ${esc(av.txt)}</p>`:''}${x.f?`<p class="mu">💰 ${esc(x.f)}</p>`:''}<div class="pdb">${ph?`<a class="btn sm" href="tel:${esc(ph.replace(/[^\d+]/g,''))}">📞 Call</a>`:''}${num?`<a class="btn sm gh" target="_blank" rel="noopener" href="${esc(wa(num)+'?text='+encodeURIComponent(pdMsg(x,st)))}">💬 Chat</a>`:''}${vc?`<a class="chip" target="_blank" rel="noopener noreferrer" href="${esc(vc)}">🎥 Video</a>`:''}</div></div></details></li>`}).join('')}</ul></div>`}
+
+function saSide(st){return '<aside class="sas" aria-label="Jyotish, Pandit and date converter">'+saJy(st)+saConv()+'</aside>'}
+function saTabs(el,st){el.querySelectorAll('[data-stab]').forEach(b=>b.onclick=()=>{st.tab=b.dataset.stab;el.querySelectorAll('[data-stab]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));el.querySelectorAll('[data-tp]').forEach(p=>{p.hidden=p.dataset.tp!==st.tab})})}
 const pkAv=p=>{const ms=String(p.m||'').split(',').map(x=>+x.trim()).filter(x=>x>=1&&x<=12),a=[];if(ms.length)a.push('Months: '+ms.map(x=>BSM[x-1]).join(', '));if(p.f||p.u)a.push((p.f?'From '+p.f:'')+(p.f&&p.u?' ':'')+(p.u?'to '+p.u:'')+' B.S.');return a.length?'<p class="mu" style="margin:4px 0 10px">'+esc(a.join(' | '))+'</p>':''};
 const cal=()=>{const t0=iso2bs(today())||{y:2083,m:0},idx=t0.y*12+t0.m+cm,y=Math.floor(idx/12),m=idx%12;if(!BSD[y])return '';const B=ld('bp_b'),sel=($('#bd')||{}).value,smp=saaitMap(),sac={Wedding:'bibaha',Bratabandha:'bratabandha','Gunyo Cholo':'gunyo',Pasni:'pasni'}[($('#be')||{}).value],first=new Date(bs2ad(y,m,1)+'T00:00:00Z').getUTCDay();
 let h=`<div class="cal"><div class="ch"><button type="button" class="chip" data-cm="-1" ${cm<=0?'disabled':''} aria-label="Previous month">‹</button><b>${BSM[m]} ${y} <span class="mu">(${BSN[m]})</span></b><button type="button" class="chip" data-cm="1" ${BSD[Math.floor((idx+1)/12)]?'':'disabled'} aria-label="Next month">›</button></div><div class="cg">${'SMTWTFS'.split('').map(x=>`<i>${x}</i>`).join('')}${'<span></span>'.repeat(first)}`;
@@ -1031,11 +1094,10 @@ let cells='';for(let i=1;i<=len;i++){const k=keyOf(i),ad=bs2ad(y,m,i),ev=(mp[k]|
 const rows=[];for(let i=1;i<=len;i++){const k=keyOf(i),ev=(mp[k]||[]).filter(x=>on(x.c));if(ev.length)rows.push({i,k,ad:bs2ad(y,m,i),ev})}
 const act=(ad,c)=>ad<td?'':tk(B,ad)?'<span class="mu">Booked</span>':`<button type="button" class="btn sm" data-sb="${ad}" data-se="${esc(evOf(c))}">Book this date</button>`;
 let det='';if(st.sel){const p=st.sel.split('-').map(Number),ad=bs2ad(p[0],p[1]-1,p[2]),ev=mp[st.sel]||[],dow=new Date(ad+'T00:00:00Z').getUTCDay();det=`<div class="card sadt"><h3>${p[2]} ${BSM[p[1]-1]} ${p[0]} B.S.</h3><p class="mu">${wd[dow]} (${wn[dow]}) · ${pretty(ad)}</p>${ev.length?ev.map(x=>`<p><span class="sp" style="background:${col(x.c)}"></span><b>${nm(x.c)} saait</b>${x.n?': '+esc(x.n):''}</p>`).join(''):'<p class="mu">No saait listed for this date.</p>'}<p>${ad<td?'<span class="mu">This date has passed.</span>':tk(B,ad)?'<span class="mu">This date is already booked.</span>':`<button type="button" class="btn" data-sb="${ad}" data-se="${esc(ev[0]?evOf(ev[0].c):'Wedding')}">Book this date</button>`}</p><p class="satl"><button type="button" class="chip" data-sh="${st.sel}">Share on WhatsApp</button> <button type="button" class="chip" data-ic="${st.sel}">Add to calendar</button> <button type="button" class="chip" data-ap="1">Ask a Pandit</button></p></div>`}
-el.innerHTML='<div class="sal2"><div class="sam">'+saTop(mp,y,m,idx)+'<div class="deskcal">'+calHero(y,m,st)+`<div class="sach"><button type="button" class="chip" data-sm="-1" ${BSD[Math.floor((idx-1)/12)]?'':'disabled'} aria-label="Previous month">‹</button><b>${BSM[m]} ${y} <span class="mu">(${BSN[m]})</span></b><button type="button" class="chip" data-sm="1" ${BSD[Math.floor((idx+1)/12)]?'':'disabled'} aria-label="Next month">›</button><button type="button" class="chip" data-sm="0">Today</button></div>
-<div class="sacf"><button type="button" class="chip${st.c==='all'?' on':''}" data-sc="all">All (${cnt()})</button>${K.map(x=>`<button type="button" class="chip${st.c===x[0]?' on':''}" data-sc="${x[0]}"><span class="sp" style="background:${x[3]}"></span>${x[1]} (${cnt(x[0])})</button>`).join('')}</div>
-<div class="sag">${wd.map((d,j)=>`<i${j===6?' class="sat"':''}>${d}<small>${wn[j]}</small></i>`).join('')}${'<span></span>'.repeat(first)}${cells}</div>${calFoot()}</div>${det}
-<h3 style="margin-top:26px">Saait dates in ${BSM[m]} ${y}</h3>${rows.length?`<div class="sal">${rows.map(r=>`<div class="srow"><div class="sd"><b>${r.i}</b> ${BSM[m]}<small>${wd[(first+r.i-1)%7]} · ${pretty(r.ad)}</small></div><div class="sc">${r.ev.map(x=>`<p><span class="sp" style="background:${col(x.c)}"></span><b>${nm(x.c)}</b>${x.n?' · '+esc(x.n):''}</p>`).join('')}</div><div>${act(r.ad,r.ev[0].c)}</div></div>`).join('')}</div>`:`<p class="mu">${any?'No saait dates for this filter in this month.':'Saait dates have not been added yet. Please call or WhatsApp us for the dates.'}</p>`}
-<p class="mu" style="margin-top:14px">Dates are in Bikram Sambat. Greyed dates have passed. A strike-through means we are already booked that day.</p>${saBottom(mp,st,y,m)}</div>`+saSide(st)+'</div>';
+el.innerHTML='<div class="sa2"><div class="deskcal">'+calHero(y,m,st)+`<div class="calbody"><div class="sach"><button type="button" class="chip" data-sm="-1" ${BSD[Math.floor((idx-1)/12)]?'':'disabled'} aria-label="Previous month">‹</button><b>${BSM[m]} ${y} <span class="mu">(${BSN[m]})</span></b><button type="button" class="chip" data-sm="1" ${BSD[Math.floor((idx+1)/12)]?'':'disabled'} aria-label="Next month">›</button><button type="button" class="chip" data-sm="0">Today</button></div>
+${saJump(y,m)}<div class="sacf"><button type="button" class="chip${st.c==='all'?' on':''}" data-sc="all">All (${cnt()})</button>${K.map(x=>`<button type="button" class="chip${st.c===x[0]?' on':''}" data-sc="${x[0]}"><span class="sp" style="background:${x[3]}"></span>${x[1]} (${cnt(x[0])})</button>`).join('')}</div>
+<div class="sag">${wd.map((d,j)=>`<i${j===6?' class="sat"':''}>${d}<small>${wn[j]}</small></i>`).join('')}${'<span></span>'.repeat(first)}${cells}</div>${calFoot()}</div></div><div class="sagrid"><div class="samain">${det}<div class="satabs card"><div class="sath2" role="tablist"><button type="button" role="tab" data-stab="m" aria-selected="${st.tab!=='u'}">${BSM[m]} (${rows.length})</button><button type="button" role="tab" data-stab="u" aria-selected="${st.tab==='u'}">Upcoming (${saUp(8,st.c).length})</button></div><div class="satp" data-tp="m"${st.tab==='u'?' hidden':''}><h3>Saait dates in ${BSM[m]} ${y}</h3>${rows.length?`<div class="sal">${rows.map(r=>`<div class="srow"><div class="sd"><b>${r.i}</b> ${BSM[m]}<small>${wd[(first+r.i-1)%7]} · ${pretty(r.ad)}</small></div><div class="sc">${r.ev.map(x=>`<p><span class="sp" style="background:${col(x.c)}"></span><b>${nm(x.c)}</b>${x.n?' · '+esc(x.n):''}</p>`).join('')}</div><div>${act(r.ad,r.ev[0].c)}</div></div>`).join('')}</div>`:`<p class="mu">${any?'No saait dates for this filter in this month.':'Saait dates have not been added yet. Please call or WhatsApp us for the dates.'}</p>`}
+<p class="mu" style="margin-top:14px">Dates are in Bikram Sambat. Greyed dates have passed. A strike-through means we are already booked that day.</p>${saTabsEnd(mp,st,y,m)}</div>`+saTop(mp,y,m,idx)+'</div>'+saSide(st)+'</div>'+saPandits(st)+'</div>';
 el.querySelectorAll('[data-sm]').forEach(b=>b.onclick=()=>{const v=+b.dataset.sm;st.m=v===0?0:st.m+v;st.sel='';saDraw()});
 el.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{st.c=b.dataset.sc;saDraw()});
 el.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{st.sel=st.sel===b.dataset.sk?'':b.dataset.sk;saDraw();const d=document.querySelector('.sadt');if(d&&d.scrollIntoView)d.scrollIntoView({block:'nearest',behavior:'smooth'})});
