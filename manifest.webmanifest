@@ -1,0 +1,24 @@
+{
+  "id": "/",
+  "name": "Bandhan Pictures",
+  "short_name": "Bandhan",
+  "description": "Wedding and event photography in Birtamode, Nepal. Book, track your photos, check saait dates and talk to a Jyotish or Pandit.",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0b0c",
+  "theme_color": "#0b0b0c",
+  "lang": "en",
+  "categories": ["photo", "lifestyle"],
+  "icons": [
+    {"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Book now", "url": "/booking/", "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Saait calendar", "url": "/saait/", "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Track my photos", "url": "/contact/", "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}
