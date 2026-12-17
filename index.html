@@ -316,6 +316,32 @@ body.adm-mode .tkj{color:var(--a-tx)}body.adm-mode .tkj b{color:var(--a-tx)}body
 .bk *{scroll-margin-bottom:110px}
 .bkfan{display:block;margin-top:14px;padding:20px 22px;border-radius:22px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#f57f20,#ff5e62);transition:transform .25s}.bkfan:hover{transform:translateY(-3px)}
 .bkfan b{display:block;font:700 1.15rem var(--ui)}.bkfan span{display:block;margin:4px 0 8px;opacity:.92;font:400 .95rem/1.35 var(--ui)}.bkfan i{font:600 .95rem var(--ui);font-style:normal}
+/* wizard */
+.bkpg{position:sticky;top:66px;z-index:35;display:flex;justify-content:space-between;gap:4px;max-width:620px;margin:22px auto 0;padding:10px 6px 8px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:99px;box-shadow:0 0 0 1px var(--ln),0 10px 30px rgba(0,0,0,.25)}
+.bkpgl{position:absolute;left:30px;right:30px;top:24px;height:3px;background:var(--ln);border-radius:9px;z-index:0}.bkpgl i{display:block;height:100%;width:0;background:var(--or);border-radius:9px;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.bkpg button{position:relative;z-index:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;color:var(--mu);font:600 .72rem var(--ui);padding:0 4px}
+.bkpg button b{width:30px;height:30px;border-radius:99px;background:var(--bg);box-shadow:inset 0 0 0 2px var(--ln);display:flex;align-items:center;justify-content:center;font:700 .85rem var(--ui);transition:.4s}
+.bkpg button.cur b{background:var(--or);color:#16110b;box-shadow:0 0 0 5px color-mix(in srgb,var(--or) 22%,transparent);transform:scale(1.1)}
+.bkpg button.done b{background:var(--or);color:#16110b;box-shadow:none}.bkpg button.done b{font-size:0}.bkpg button.done b:after{content:"\2713";font-size:.9rem}.bkpg button.cur{color:var(--ink)}
+.bkst{scroll-margin-top:150px}.bkst.lock{display:none}.bkf>.bkst:first-child{margin-top:46px}
+.bkbody{display:grid;grid-template-rows:1fr;transition:grid-template-rows .6s cubic-bezier(.2,.7,.2,1)}
+.bkbody>.bkin{overflow:hidden;min-height:0;padding:12px;margin:-12px}
+.bkst.done .bkbody{grid-template-rows:0fr}.bkst.done .bkin{visibility:hidden;transition:visibility 0s .6s}
+.bkst.done{margin-top:12px!important;background:var(--card);border-radius:22px;padding:16px 22px;box-shadow:inset 0 0 0 1px var(--ln);cursor:pointer;transition:transform .25s}.bkst.done:hover{transform:translateY(-2px)}
+.bkst.done h3{font-size:1.1rem;position:relative;flex-wrap:wrap;margin:0;gap:12px}.bkst.done h3 i{background:#2fa36b;color:#fff}
+.bksm{display:none;flex-basis:100%;margin:-2px 0 0 42px;color:var(--mu);font:500 1rem var(--ui);letter-spacing:0}.bkst.done .bksm{display:block}
+.bked{display:none;position:absolute;right:0;top:0;border:0;background:none;color:var(--or);font:600 .95rem var(--ui);cursor:pointer}.bkst.done .bked{display:block}
+.bkst.cur{animation:bkin .7s both}.bkshake{animation:bkshk .45s}@keyframes bkshk{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+@keyframes bkpop{0%{transform:scale(.94)}55%{transform:scale(1.05)}100%{transform:scale(1)}}
+.bkev.on,.bkopt:has(input:checked),.bkc:has(input:checked),.bka:has(input:checked){animation:bkpop .42s}
+.bkpk .bkc{animation:bkin .7s both}.bkpk .bkc:nth-child(2){animation-delay:.1s}.bkpk .bkc:nth-child(3){animation-delay:.2s}.bkpk .bkc:nth-child(4){animation-delay:.3s}
+.bkbt b.bump{animation:bkbump .5s}@keyframes bkbump{40%{transform:scale(1.14);color:var(--or)}}
+.bkbar .btn.off{opacity:.45}.bkbar .btn{transition:opacity .25s,transform .25s}.bkbar .btn:not(.off):hover{transform:scale(1.04)}
+.bkdone .bkst,.bkdone .bkbar,.bkdone .bkpg{display:none!important}.bkdone{padding-bottom:70px}
+.bkagain{margin-top:14px;border:0;border-radius:99px;padding:12px 22px;background:var(--fld);color:var(--ink);font:600 1rem var(--ui);cursor:pointer}.bkagain:hover{background:var(--or);color:#16110b}
+.bkcf{position:fixed;inset:0;pointer-events:none;z-index:120;overflow:hidden}.bkcf i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:bkfall 2s ease-in forwards}@keyframes bkfall{to{top:105%;transform:translateX(40px) rotate(720deg);opacity:.9}}
+@media(max-width:640px){.bkpg{top:60px;margin-top:14px}.bkpg button span{font-size:.62rem}.bkst.done{padding:14px 16px}}
+@media(prefers-reduced-motion:reduce){.bkbody{transition:none}.bkev.on,.bkopt:has(input:checked),.bkc:has(input:checked),.bka:has(input:checked),.bkpk .bkc,.bkst.cur{animation:none}}
 .bars{display:flex;gap:10px;align-items:flex-end;height:160px}.bars div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.bars i{display:block;width:100%;background:linear-gradient(180deg,var(--gold),var(--or));border-radius:8px 8px 3px 3px;min-height:3px}
 /* footer */
 footer{background:#050505;color:#9b958a;text-align:center;padding:72px 24px 150px;font-size:.92rem;border-top:1px solid rgba(255,255,255,.1)}footer .lg{margin:0 auto 18px;height:64px}footer a{color:#cfc8bb}
@@ -573,6 +599,7 @@ store:()=>{const n=Object.values(cart).reduce((a,b)=>a+b,0),t=Object.entries(car
 return `<section class="wrap"><h2>Store</h2><p class="mu">Albums, frames and gifts made from your photos. Pay on delivery.</p><div class="grid">${PRf().map(p=>`<div class="card">${p.img?`<img src="${p.img}" alt="${esc(p.n)}" class="pimg">`:'<div class="pimg">🛍️</div>'}<h3 style="font-size:1.1rem">${esc(p.n)}</h3>${p.d?`<p class="mu">${esc(p.d)}</p>`:''}<div class="pr">${rs(p.p)}</div>${cart[p.id]?`<button class="btn sm" data-dec="${p.id}">−</button> <b>${cart[p.id]}</b> <button class="btn sm" data-inc="${p.id}">+</button>`:`<button class="btn sm" data-inc="${p.id}">Add to cart</button>`}</div>`).join('')}</div>
 <div class="card" style="margin-top:26px"><h3>Cart: ${n} item${n==1?'':'s'}, ${rs(t)}</h3>${n?`<form id="of"><div class="row"><div><label for="on">Name</label><input id="on" required></div><div><label for="op">Phone</label><input id="op" required inputmode="tel"></div></div><label for="oe">Email (optional: we email you order updates)</label><input id="oe" type="email" inputmode="email" autocomplete="email"><label for="oa">Delivery address</label><input id="oa" required><p><button class="btn" type="submit">Place order</button></p></form>`:'<p class="mu">Your cart is empty. Add something above.</p>'}<div id="om"></div></div></section>`},
 booking:()=>`<section class="bk"><div class="bkh"><p class="bke">Book</p><h2>Book your <span class="bkg">shoot.</span></h2><p class="bks">Pick the event, the date and your package. We call you within 24 hours to confirm.</p></div>
+<div class="bkpg" id="bkpg"><div class="bkpgl"><i id="bkpgf"></i></div><button type="button" data-p="1"><b>1</b><span>Event</span></button><button type="button" data-p="2"><b>2</b><span>Date</span></button><button type="button" data-p="3"><b>3</b><span>Package</span></button><button type="button" data-p="4"><b>4</b><span>Add-ons</span></button><button type="button" data-p="5"><b>5</b><span>Details</span></button></div>
 <form id="bf" class="bkf">
 <div class="bkst"><h3><i>1</i>What are we capturing?</h3><select id="be" class="bkhid" aria-label="Event"><option value="Wedding">Wedding</option><option value="Engagement">Engagement</option><option value="Bratabandha">Bratabandha</option><option value="Gunyo Cholo">Gunyo Cholo</option><option value="Pasni">Pasni</option><option value="Birthday">Birthday</option><option value="Pre-wedding">Pre-wedding</option><option value="Corporate">Corporate</option></select><div class="bkevs" role="group" aria-label="Event"><button type="button" class="bkev" data-ev="Wedding"><span>💍</span><b>Wedding</b></button><button type="button" class="bkev" data-ev="Engagement"><span>💞</span><b>Engagement</b></button><button type="button" class="bkev" data-ev="Bratabandha"><span>🕉️</span><b>Bratabandha</b></button><button type="button" class="bkev" data-ev="Gunyo Cholo"><span>🎀</span><b>Gunyo Cholo</b></button><button type="button" class="bkev" data-ev="Pasni"><span>🍚</span><b>Pasni</b></button><button type="button" class="bkev" data-ev="Birthday"><span>🎂</span><b>Birthday</b></button><button type="button" class="bkev" data-ev="Pre-wedding"><span>📸</span><b>Pre-wedding</b></button><button type="button" class="bkev" data-ev="Corporate"><span>🏢</span><b>Corporate</b></button></div>
 <div id="ws"><p class="bkq">Which side are you booking for?</p><div class="bkopts"><label class="bkopt"><input type="radio" name="side" value="groom"><b>Groom side</b><small>Jantī (barat) side</small></label><label class="bkopt"><input type="radio" name="side" value="bride"><b>Bride side</b><small>Bride's home and ceremony</small></label><label class="bkopt"><input type="radio" name="side" value="both"><b>Both sides</b><small>Groom and bride, full coverage</small></label></div></div></div>
@@ -585,7 +612,7 @@ booking:()=>`<section class="bk"><div class="bkh"><p class="bke">Book</p><h2>Boo
 <div id="wb" hidden><h4 class="bksub">Bride side</h4><label for="bh">Bride's home / location</label><input id="bh" data-rq><div class="row"><div><label for="bmu">Bride's makeup (MUA) finishing time</label><input id="bmu" type="time" data-rq></div><div><label for="bsh">Bridal shoot</label><select id="bsh"><option value="Yes, before the ceremony">Yes, before the ceremony</option><option value="Yes, on a separate day">Yes, on a separate day</option><option value="No bridal shoot">No bridal shoot</option></select></div></div><label for="bst">Bridal shoot place and preferred time</label><input id="bst"></div>
 <label for="bm">Notes (optional)</label><textarea id="bm" rows="3"></textarea></div></div>
 <div id="bmg"></div></form>
-<div class="bkbar" id="bkbar"><div class="bkbi"><div class="bkbt"><small id="bksum">Start by choosing an event</small><div><b id="tt"></b> <span class="mu" id="adv"></span></div></div><button class="btn" type="submit" form="bf">Send booking request</button></div></div></section>`,
+<div class="bkbar" id="bkbar"><div class="bkbi"><div class="bkbt"><small id="bksum">Start by choosing an event</small><div><b id="tt"></b> <span class="mu" id="adv"></span></div></div><button class="btn off" type="submit" form="bf">Continue</button></div></div></section>`,
 contact:()=>`<section class="wrap"><h2>Contact</h2><div class="grid"><div class="card"><h3>Visit or call</h3><p>${esc(S().addr)}<br>Phone: ${esc(S().phone)}${S().phone2?', '+esc(S().phone2):''}<br>Email: ${esc(S().email)}<br>Open daily, 9 AM to 7 PM</p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(S().map||S().addr)}">Open map</a> <a class="btn gh" target="_blank" rel="noopener" href="https://wa.me/${S().wa}">WhatsApp</a></div>
 <form id="cf" class="card"><h3>Send a message</h3><label for="cn">Name</label><input id="cn" required><label for="cp2">Phone or email</label><input id="cp2" required><div class="row"><div><label for="cev">Event type</label><select id="cev"><option value="Wedding">Wedding</option><option value="Engagement">Engagement</option><option value="Bratabandha">Bratabandha</option><option value="Pasni">Pasni</option><option value="Other">Other</option></select></div><div><label for="ced">Event date</label><input id="ced" type="date"></div></div><label for="cm">Message</label><textarea id="cm" rows="3" required></textarea><p><button class="btn" type="submit">Send message</button></p><div id="cmg"></div></form></div></section>${TRK()}`,
 admin:()=>ADM()};
@@ -795,6 +822,61 @@ if(b.id==='xp_apqs'){apDl(qrPng(u,640),'appointment-'+x.ref+'.png');return}
 if(b.id==='xp_apmt2'&&!x.em){e.preventDefault();msg('No email was given by this client. Use WhatsApp instead.',1);return}
 if(b.id==='xp_apem'){if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.em||'')){msg('This client did not give a valid email. Use WhatsApp instead.',1);return}b.disabled=true;msg('Sending…');let r=null;if(API)r=await api('quote',{ref:x.ref,to:x.em,name:x.name,subject:subj,html:apMailHTML(x),text:cur()});b.disabled=false;
 if(r&&r.ok){msg('Email sent to '+esc(x.em)+'.');logA('appointment '+x.ref+': email sent')}else msg(API?'Could not send from the website yet. The Google Apps Script needs the email action (see APPS-SCRIPT-QUOTE.gs). Use <b>Open in email app</b> or WhatsApp for now.':'Sending email needs the Google Apps Script connection. Use <b>Open in email app</b> or WhatsApp instead.',1)}}}
+/* booking wizard: steps open one by one */
+var BKS=1,BKT=0,BKI=0,BKU=0,BKLAST='',BKN=['Event','Date','Package','Add-ons','Details'];
+function bkQ(s){return document.querySelector(s)}
+function bkOk(n){
+  var be=(bkQ('#be')||{}).value;
+  if(n===1)return !!be&&(be!=='Wedding'||!!bkQ('input[name=side]:checked'));
+  if(n===2)return !!(bkQ('#bd')||{}).value&&!/already booked/.test((bkQ('#av')||{}).textContent||'');
+  if(n===3)return !bkQ('#pkw .bkc')||!!(bkQ('#bk')||{}).value;
+  return true}
+function bkSum(n){
+  if(n===1){var be=bkQ('#be').value,s=bkQ('input[name=side]:checked');return be+(be==='Wedding'&&s?' · '+({groom:'Groom side',bride:'Bride side',both:'Both sides'})[s.value]:'')}
+  if(n===2)return (bkQ('#bdv').value||'').replace(/\s+/g,' ');
+  if(n===3){var c=bkQ('#pkw .bkc input:checked');if(!c)return 'No package for this date';c=c.closest('.bkc');return c.querySelector('.bkn').textContent+' · '+c.querySelector('.bkp').textContent}
+  if(n===4){var k=document.querySelectorAll('.ad:checked').length;return k?k+(k>1?' add-ons':' add-on'):'No add-ons'}
+  return ''}
+function bkGo(n,scroll){
+  BKS=n;var S=document.querySelectorAll('.bkst');
+  S.forEach(function(el,i){var k=i+1;el.classList.toggle('done',k<n);el.classList.toggle('cur',k===n);el.classList.toggle('lock',k>n);
+    var ic=el.querySelector('h3 i');if(ic)ic.textContent=k<n?'✓':k;var sm=el.querySelector('.bksm');if(sm)sm.textContent=k<n?bkSum(k):''});
+  bkSync();
+  if(scroll!==false){var t=S[n-1];setTimeout(function(){if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},80)}}
+function bkSync(){
+  if(!BKI)return;
+  var pg=document.querySelectorAll('#bkpg button');pg.forEach(function(b,i){b.classList.toggle('done',i+1<BKS);b.classList.toggle('cur',i+1===BKS)});
+  var bar=bkQ('#bkpgf');if(bar)bar.style.width=((BKS-1)/4*100)+'%';
+  var btn=bkQ('.bkbar .btn');if(btn){btn.textContent=BKS<5?'Continue':'Send booking request';btn.classList.toggle('off',BKS<5&&!bkOk(BKS))}
+  var tt=bkQ('#tt');if(tt&&tt.textContent!==BKLAST){BKLAST=tt.textContent;tt.classList.remove('bump');void tt.offsetWidth;tt.classList.add('bump')}
+  if(!BKU){var n=1;while(n<4&&bkOk(n))n++;if(n!==BKS){BKS=n;document.querySelectorAll('.bkst').forEach(function(el,i){var k=i+1;el.classList.toggle('done',k<n);el.classList.toggle('cur',k===n);el.classList.toggle('lock',k>n);var ic=el.querySelector('h3 i');if(ic)ic.textContent=k<n?'✓':k;var sm=el.querySelector('.bksm');if(sm)sm.textContent=k<n?bkSum(k):''});bkSync()}}}
+function bkInit(){
+  var f=bkQ('#bf');if(!f||f.dataset.w)return;f.dataset.w=1;BKI=1;BKU=0;BKS=1;BKLAST='';
+  f.querySelectorAll('.bkst').forEach(function(el,i){
+    el.dataset.s=i+1;var h=el.querySelector('h3'),body=document.createElement('div'),inn=document.createElement('div');body.className='bkbody';inn.className='bkin';
+    while(h.nextSibling)inn.appendChild(h.nextSibling);body.appendChild(inn);el.appendChild(body);
+    var sm=document.createElement('span');sm.className='bksm';h.appendChild(sm);var ed=document.createElement('button');ed.type='button';ed.className='bked';ed.textContent='Edit';h.appendChild(ed);
+    h.onclick=function(){if(el.classList.contains('done')){BKU=1;bkGo(i+1)}}});
+  f.addEventListener('click',function(e){
+    var st=e.target.closest&&e.target.closest('.bkst');if(!st)return;BKU=1;var k=+st.dataset.s;if(k!==BKS)return;
+    var hit=(k===1&&e.target.closest('.bkev,.bkopt'))||(k===2&&e.target.closest('[data-d]'))||(k===3&&e.target.closest('.bkc'));if(!hit)return;
+    clearTimeout(BKT);BKT=setTimeout(function(){if(BKS===k&&bkOk(k))bkGo(k+1)},k===3?700:520)},true);
+  f.addEventListener('input',function(){BKU=1});
+  var btn=bkQ('.bkbar .btn');
+  if(btn)btn.addEventListener('click',function(e){
+    if(BKS>=5)return;e.preventDefault();BKU=1;
+    if(bkOk(BKS))bkGo(BKS+1);
+    else{var cur=bkQ('.bkst.cur');if(cur){cur.classList.remove('bkshake');void cur.offsetWidth;cur.classList.add('bkshake')}
+      var sm=bkQ('#bksum');if(sm)sm.textContent=({1:'Choose an event to continue',2:'Pick a free date to continue',3:'Choose a package to continue'})[BKS]||''}});
+  document.querySelectorAll('#bkpg button').forEach(function(b,i){b.onclick=function(){if(i+1<BKS||(i+1>BKS&&bkOk(BKS)&&i+1<=BKS+1)){BKU=1;bkGo(i+1)}}});
+  var mg=bkQ('#bmg');if(mg)mg.addEventListener('click',function(e){if(e.target.closest('.bkagain')){var b=bkQ('.bk');b.classList.remove('bkdone');mg.innerHTML='';BKU=0;bkGo(1,false);window.scrollTo({top:0,behavior:'smooth'})}});
+  var n=1;while(n<4&&bkOk(n))n++;bkGo(n,false)}
+function bkDone(){
+  var b=bkQ('.bk');if(!b)return;b.classList.add('bkdone');
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var w=document.createElement('div');w.className='bkcf';var C=['#f57f20','#ff5e62','#ffd166','#2fa36b','#3b82d9','#a55bd6'];
+  for(var i=0;i<42;i++){var s=document.createElement('i');s.style.cssText='left:'+(Math.random()*100)+'%;background:'+C[i%6]+';animation-delay:'+(Math.random()*.5)+'s;animation-duration:'+(1.4+Math.random()*1.2)+'s;transform:rotate('+(Math.random()*360)+'deg)';w.appendChild(s)}
+  document.body.appendChild(w);setTimeout(function(){w.remove()},3200)}
 const pkAv=p=>{const ms=String(p.m||'').split(',').map(x=>+x.trim()).filter(x=>x>=1&&x<=12),a=[];if(ms.length)a.push('Months: '+ms.map(x=>BSM[x-1]).join(', '));if(p.f||p.u)a.push((p.f?'From '+p.f:'')+(p.f&&p.u?' ':'')+(p.u?'to '+p.u:'')+' B.S.');return a.length?'<p class="mu" style="margin:4px 0 10px">'+esc(a.join(' | '))+'</p>':''};
 const cal=()=>{const t0=iso2bs(today())||{y:2083,m:0},idx=t0.y*12+t0.m+cm,y=Math.floor(idx/12),m=idx%12;if(!BSD[y])return '';const B=ld('bp_b'),sel=($('#bd')||{}).value,smp=saaitMap(),sac={Wedding:'bibaha',Bratabandha:'bratabandha','Gunyo Cholo':'gunyo',Pasni:'pasni'}[($('#be')||{}).value],first=new Date(bs2ad(y,m,1)+'T00:00:00Z').getUTCDay();
 let h=`<div class="cal"><div class="ch"><button type="button" class="chip" data-cm="-1" ${cm<=0?'disabled':''} aria-label="Previous month">‹</button><b>${BSM[m]} ${y} <span class="mu">(${BSN[m]})</span></b><button type="button" class="chip" data-cm="1" ${BSD[Math.floor((idx+1)/12)]?'':'disabled'} aria-label="Next month">›</button></div><div class="cg">${'SMTWTFS'.split('').map(x=>`<i>${x}</i>`).join('')}${'<span></span>'.repeat(first)}`;
@@ -1138,13 +1220,13 @@ const d=$('#bd'),bdv=$('#bdv'),side=()=>(document.querySelector('input[name=side
 const pkFor=k=>{const b=k&&iso2bs(k),w=isW();return PKf().filter(p=>{const ms=String(p.m||'').split(',').map(x=>+x.trim()).filter(Boolean);if(ms.length&&(!b||!ms.includes(b.m+1)))return false;const key=b?b.y*10000+(b.m+1)*100+b.d:0,f=bsKey(p.f),u=bsKey(p.u);if((f||u)&&!key)return false;if(f&&key<f)return false;if(u&&key>u)return false;if(p.evs){if(p.evs==='__o'){if(w)return false}else{if(p.evs!==$('#be').value)return false;if(p.evs==='Wedding'&&p.sd&&side()&&p.sd!==side())return false}}else{if(p.ev==='w'&&!w)return false;if(p.ev==='o'&&w)return false}return true})};
 const tot=()=>{const pk=pkFor(d.value).find(p=>String(p.id)===String($('#bk').value));return (Number(pk&&pk.p)||0)+[...$$('.ad:checked')].reduce((a,c)=>a+(Number((ADf().find(x=>x[0]===c.value)||[])[2])||0),0)};
 const sync=()=>{$$('[data-ev]').forEach(b=>b.classList.toggle('on',b.dataset.ev===$('#be').value));const w=isW(),s=side(),set=(id,on)=>{const e=$(id);e.hidden=!on;e.querySelectorAll('[data-rq]').forEach(x=>x.required=on)};set('#ws',w);$$('input[name=side]').forEach(x=>x.required=w);set('#wc',w&&!!s);set('#wg',w&&(s==='groom'||s==='both'));set('#wb',w&&(s==='bride'||s==='both'))};
-const up=()=>{const k=d.value,t=k&&tk(ld('bp_b'),k),b=k&&iso2bs(k),tt=tot(),adv=Math.round(tt*S().adv/100);bdv.value=b?bsTxt(b)+' B.S.  ('+k+')':'';$('#tt').textContent=rs(tt);{const pk0=k&&pkFor(k).find(p=>String(p.id)===String($('#bk').value));$('#bksum').textContent=[$('#be').value,b?bsTxt(b):'',pk0&&pk0.n].filter(Boolean).join(' · ')||'Start by choosing an event'}$('#adv').textContent=tt?'Advance to confirm the date ('+S().adv+'%): '+rs(adv)+'  |  Balance after advance: '+rs(tt-adv):'We will confirm the price when we call you.';$('#av').textContent=k?(t?'This date is already booked, pick another date':'Available'):'';$('#av').style.color=t?'#c0392b':'#3a9d5d'};
+const up=()=>{const k=d.value,t=k&&tk(ld('bp_b'),k),b=k&&iso2bs(k),tt=tot(),adv=Math.round(tt*S().adv/100);bdv.value=b?bsTxt(b)+' B.S.  ('+k+')':'';$('#tt').textContent=rs(tt);{const pk0=k&&pkFor(k).find(p=>String(p.id)===String($('#bk').value));$('#bksum').textContent=[$('#be').value,b?bsTxt(b):'',pk0&&pk0.n].filter(Boolean).join(' · ')||'Start by choosing an event'}typeof bkSync==='function'&&bkSync();$('#adv').textContent=tt?'Advance to confirm the date ('+S().adv+'%): '+rs(adv)+'  |  Balance after advance: '+rs(tt-adv):'We will confirm the price when we call you.';$('#av').textContent=k?(t?'This date is already booked, pick another date':'Available'):'';$('#av').style.color=t?'#c0392b':'#3a9d5d'};
 const dp=()=>{const el=$('#pkw'),k=d.value;if(!k){$('#bk').value='';el.innerHTML='<p class="mu">Pick a date to see the packages available for it.</p>';return}
 const L=pkFor(k);let cur=String($('#bk').value||'');if(!L.some(p=>String(p.id)===cur))cur=String((L.find(p=>String(p.id)===pick)||(L.length===1?L[0]:null)||{}).id||'');$('#bk').value=cur;
 el.innerHTML=L.length?`<p class="bkq">Packages for ${esc(bsTxt(iso2bs(k)))} B.S.</p><div class="bkpk">${L.map(p=>`<label class="bkc"><input type="radio" name="pkg" value="${esc(p.id)}" ${String(p.id)===cur?'checked':''}>${p.pop?'<em>Most booked</em>':''}<span class="bkn">${esc(p.n)}</span><span class="bkp">${rs(p.p)}</span><ul>${(p.i||[]).slice(0,7).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><span class="bkch">Select</span></label>`).join('')}</div>`:'<p class="mu">No fixed package is listed for this date. Send the request and we will call you with a quote.</p>';
 $$('input[name=pkg]').forEach(r=>r.onchange=()=>{$('#bk').value=r.value;up()})};
 const dc=()=>{$('#cl').innerHTML=cal();$$('[data-cm]').forEach(b=>b.onclick=()=>{cm+=+b.dataset.cm;dc()});$$('[data-d]').forEach(b=>b.onclick=()=>{d.value=b.dataset.d;dc();dp();up()})};
-$('#be').onchange=()=>{sync();dc();dp();up()};$$('[data-ev]').forEach(b=>b.onclick=()=>{$('#be').value=b.dataset.ev;$('#be').onchange()});$$('input[name=side]').forEach(r=>r.onchange=()=>{sync();dp();up()});$('#bf').oninput=up;
+$('#be').onchange=()=>{sync();dc();dp();up()};$$('[data-ev]').forEach(b=>b.onclick=()=>{$('#be').value=b.dataset.ev;$('#be').onchange()});bkInit();$$('input[name=side]').forEach(r=>r.onchange=()=>{sync();dp();up()});$('#bf').oninput=up;
 try{const pf=JSON.parse(sessionStorage.getItem('prefill')||'null');if(pf&&pf.d){sessionStorage.removeItem('prefill');if(pf.e&&[...$('#be').options].some(o=>o.value===pf.e))$('#be').value=pf.e;const b0=iso2bs(today()),b1=iso2bs(pf.d);if(b0&&b1&&pf.d>=today()){cm=Math.max(0,(b1.y*12+b1.m)-(b0.y*12+b0.m));d.value=pf.d}}}catch(e){}
 sync();dc();dp();up();
 $('#bf').onsubmit=e=>{e.preventDefault();const L=ld('bp_b'),er=m=>{$('#bmg').innerHTML='<div class="msg er">'+m+'</div>';$('#bmg').scrollIntoView({behavior:'smooth',block:'center'})};
@@ -1159,7 +1241,7 @@ const det=rw.filter(x=>x[1]).map(x=>x[0]+': '+x[1]).join('\n');
 const ad=[...$$('.ad:checked')].map(c=>(ADf().find(x=>x[0]===c.value)||[])[1]||c.value),r={ref:'BP'+Math.random().toString(36).slice(2,6).toUpperCase(),name:$('#bn').value,ph:$('#bp').value,ev:$('#be').value,date:d.value,bs:bsT,pkg:pkId,ad,venue:$('#bl').value,note:$('#bm').value,det,side:w?sd:'',tot:tot(),st:'Pending'};r.em=$('#be2').value.trim();const pkc=pkFor(d.value).find(p=>String(p.id)===pkId);r.pkn=pkc?pkc.n+' ('+rs(pkc.p)+')':'';r.advAmt=Math.round(r.tot*S().adv/100);L.push(r);srv('bookings',r);
 if(sv('bp_b',L)){const wm='https://wa.me/'+S().wa+'?text='+encodeURIComponent(`Namaste, I am ${r.name}. I requested a ${r.ev} booking on ${r.bs} B.S. (${r.date}).${det?'\n'+det+'\n':' '}Estimated ${rs(r.tot)}.`);
 $('#bf').reset();d.value='';$('#bk').value='';cm=0;sync();dc();dp();up();
-$('#bmg').innerHTML=`<div class="msg">Request sent. Your reference is <b>${r.ref}</b> (keep it to <a href="/contact/">track your work</a>). Advance to confirm: ${rs(Math.round(r.tot*S().adv/100))}. We’ll call within 24 hours.${r.em?' A confirmation email is on its way to '+esc(r.em)+'.':''} <a href="${wm}" target="_blank" rel="noopener">Message us on WhatsApp too</a> or <a href="mailto:${esc(S().email)}?subject=${encodeURIComponent('Booking '+r.ref)}&body=${encodeURIComponent('Name: '+r.name+'\nPhone: '+r.ph+'\nEvent: '+r.ev+' on '+r.bs+' B.S. ('+r.date+')\nVenue: '+r.venue+(det?'\n'+det:'')+'\nEstimated: '+rs(r.tot))}">email the details</a>.</div><a class="bkfan" href="/fans/"><b>A thank-you gift: Bandhan Fans</b><span>Free Nepali calendar, saait dates and reminders for your browser, plus a Windows desktop widget.</span><i>Get it free &rarr;</i></a>`;$('#bmg').scrollIntoView({behavior:'smooth',block:'center'})}else er('Could not save your request. Please call us.')}}
+$('#bmg').innerHTML=`<div class="msg">Request sent. Your reference is <b>${r.ref}</b> (keep it to <a href="/contact/">track your work</a>). Advance to confirm: ${rs(Math.round(r.tot*S().adv/100))}. We’ll call within 24 hours.${r.em?' A confirmation email is on its way to '+esc(r.em)+'.':''} <a href="${wm}" target="_blank" rel="noopener">Message us on WhatsApp too</a> or <a href="mailto:${esc(S().email)}?subject=${encodeURIComponent('Booking '+r.ref)}&body=${encodeURIComponent('Name: '+r.name+'\nPhone: '+r.ph+'\nEvent: '+r.ev+' on '+r.bs+' B.S. ('+r.date+')\nVenue: '+r.venue+(det?'\n'+det:'')+'\nEstimated: '+rs(r.tot))}">email the details</a>.</div><a class="bkfan" href="/fans/"><b>A thank-you gift: Bandhan Fans</b><span>Free Nepali calendar, saait dates and reminders for your browser, plus a Windows desktop widget.</span><i>Get it free &rarr;</i></a><button type="button" class="bkagain">Book another date</button>`;bkDone();$('#bmg').scrollIntoView({behavior:'smooth',block:'center'})}else er('Could not save your request. Please call us.')}}
 if(n==='track')setTimeout(()=>{const e=$('#trk');e&&e.scrollIntoView&&e.scrollIntoView()},60);if(n==='contact'||n==='track')$('#cf').onsubmit=e=>{e.preventDefault();const L=ld('bp_m');const rec={n:$('#cn').value,c:$('#cp2').value,t:$('#cm').value,ev:$('#cev').value,ed:$('#ced').value,st:'New',nt:'',d:today()};L.push(rec);srv('messages',rec);$('#cf').reset();$('#cmg').innerHTML=sv('bp_m',L)?'<div class="msg">Message sent. We’ll reply soon.</div>':'<div class="msg er">Could not send. Please call us.</div>'};
 if(n==='admin')admBind();}
 let c=0,tm;$('#cp').onclick=()=>{clearTimeout(tm);if(++c>=3){c=0;location.hash='admin'}tm=setTimeout(()=>c=0,900)};
