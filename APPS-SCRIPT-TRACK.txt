@@ -1,0 +1,61 @@
+APPS SCRIPT UPDATE: payment info + photo links on the tracking page
+(only needed if the website uses the live Apps Script backend)
+
+In Code.gs replace the whole  function track(ref, phone) { ... }  with the one below,
+then Deploy > Manage deployments > Edit > New version > Deploy.
+(The website's static mode already works without this.)
+
+function track(ref, phone) {
+  ref = String(ref || '').trim().toUpperCase();
+  const ph = String(phone || '').replace(/\D/g, '').slice(-10);
+  if (!ref || ph.length < 7) return { ok: false };
+  const r = rows('bookings').find(x => String(x.ref || '').toUpperCase() === ref && String(x.ph || '').replace(/\D/g, '').slice(-10) === ph);
+  if (!r) return { ok: false };
+  const pay = (Array.isArray(r.pay) ? r.pay : []).map(p => ({ d: String(p.d || ''), a: Number(p.a) || 0, n: String(p.n || '') })).filter(p => p.a > 0);
+  const paid = pay.length ? pay.reduce((s, p) => s + p.a, 0) : (Number(r.paid) || 0);
+  return { ok: true, rec: {
+    ref: r.ref, ev: r.ev, stage: Number(r.stage) || 0, note: r.tnote || '', eta: r.eta || '',
+    hist: r.hist || [], upd: ((r.hist || []).slice(-1)[0] || [0, r.date])[1],
+    links: Array.isArray(r.links) ? r.links : [],
+    pm: { tot: Number(r.tot) || 0, paid: paid, pay: pay }
+  } };
+}
+
+
+=====================================================================
+PART 2: DRIVE FOLDER GALLERY (so the admin can paste ONE folder link)
+=====================================================================
+1) In Google Drive make a folder for the client (for example  Anita-Sharma-BP7K2A)
+   inside your website folder, upload the edited photos, then:
+   Share > General access > "Anyone with the link" > Viewer.
+   (Photos inside inherit this. Without it the thumbnails and downloads will not open.)
+2) In the website admin: Work Tracking > open the job > "Photo & video links":
+   type = Photos, paste the FOLDER link (drive.google.com/drive/folders/...), Add link, then Publish.
+3) In Code.gs add this function:
+
+function folderFiles(ref, phone, fid, tok) {
+  const t = track(ref, phone);
+  if (!t.ok) return { ok: false };
+  fid = String(fid || '').replace(/[^\w-]/g, '');
+  const allowed = (t.rec.links || []).some(k => String(k.u || '').indexOf('/folders/' + fid) >= 0);
+  if (!fid || !allowed) return { ok: false };
+  let it;
+  try { it = tok ? DriveApp.continueFileIterator(String(tok)) : DriveApp.getFolderById(fid).getFiles(); }
+  catch (e) { return { ok: false, err: 'folder' }; }
+  const files = [], t0 = Date.now();
+  while (it.hasNext() && files.length < 400 && Date.now() - t0 < 20000) {
+    const f = it.next();
+    if (String(f.getMimeType()).indexOf('image/') === 0) files.push([f.getId(), f.getName()]);
+  }
+  return { ok: true, files: files, tok: it.hasNext() ? it.getContinuationToken() : '' };
+}
+
+4) In doPost, next to the line  case 'track': return out(track(d.ref, d.phone));  add:
+      case 'folder': return out(folderFiles(d.ref, d.phone, d.fid, d.tok));
+5) Deploy > Manage deployments > Edit > New version > Deploy.
+
+Notes
+- Only folders that you attached to that client's job can be read, and only after the client enters the right booking ID and phone number.
+- Photos load 400 at a time, so 2000+ photos take a few seconds to appear fully.
+- Only the folder itself is read (not sub-folders). Put all photos in one folder.
+- Anyone who has the direct Drive link of a photo can open it, so keep links private.
